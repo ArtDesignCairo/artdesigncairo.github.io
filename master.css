@@ -1,0 +1,232 @@
+/* ART Design — master.css. Cracktro Night world.
+   Emissive void, layered dust, one ivory bitmap line per screen, amber = action only.
+   All text rides baselines; nothing is enclosed: no boxes, no rules, no card borders. */
+:root {
+  --void: #050505;
+  --ash: #8f887a;
+  --smoke: #9a927e;
+  --bone: #d8d2c0;
+  --ivory: #f2ecdc;
+  --amber: #e8a13c;
+  --wrap: min(1240px, calc(100% - 64px));
+  --gutter: max(32px, calc((100% - 1240px) / 2));
+  --ease: cubic-bezier(.16, .8, .26, 1);
+  --t-fast: 180ms;
+  --t-med: 500ms;
+  --t-slow: 900ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; background: var(--void) }
+body {
+  font: 17px/1.65 "Share Tech Mono", "Courier New", monospace;
+  background: var(--void);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100% }
+a { color: inherit }
+::selection { background: var(--amber); color: var(--void) }
+::-webkit-scrollbar { width: 12px; background: var(--void) }
+::-webkit-scrollbar-thumb { background: #2a2723; border: 3px solid var(--void) }
+.wrap { width: var(--wrap); margin-inline: auto }
+
+/* ---- type: one bitmap face at two sizes ---- */
+h1, h2, h3 { font-family: "Michroma", "Share Tech Mono", "Courier New", monospace; font-weight: 400; letter-spacing: 0 }
+h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.06 }
+.lead {
+  font-size: 16px; line-height: 1.7;
+  max-width: 44em; margin-top: 24px; color: var(--smoke); letter-spacing: .02em;
+}
+.kicker {
+  font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ash);
+}
+.num { font-family: "Michroma", monospace }
+
+/* ---- CTAs: unboxed. amber fill = the action; plain bone text = secondary ---- */
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: 14px 34px; background: var(--amber); color: var(--void);
+  cursor: pointer; font-family: "Michroma", "Share Tech Mono", "Courier New", monospace; font-size: 21px;
+  letter-spacing: .06em; border: 0;
+  transition: background var(--t-fast) var(--ease), letter-spacing var(--t-med) var(--ease);
+}
+.btn:hover { background: #f4b95c; letter-spacing: .12em }
+.btn:active { transform: translateY(2px) }
+.btn.ghost { background: transparent; color: var(--bone); padding-inline: 6px }
+.btn.ghost::after { content: " \2192"; color: var(--amber) }
+.btn.ghost:hover { color: var(--ivory); letter-spacing: .12em }
+
+/* WhatsApp: green-bordered ghost, glyph inline */
+.btn.wa {
+  background: transparent; color: #4fd06a; border: 1px solid rgba(79,208,106,.5);
+  font-size: 17px; padding: 12px 26px;
+}
+.btn.wa:hover { background: rgba(79,208,106,.12); border-color: #4fd06a; letter-spacing: .06em }
+.btn.wa svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.18em; margin-right: .45em; fill: currentColor }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 3px;
+}
+
+/* ---- skip link, header: nav floats on the void, no bar ---- */
+.skip { position: absolute; left: 12px; top: -60px; background: var(--amber); color: var(--void); padding: 10px 16px; z-index: 100; font-family: monospace }
+.skip:focus { top: 12px }
+header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  background: linear-gradient(180deg, rgba(5,5,5,.94) 30%, rgba(5,5,5,0));
+}
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: "Michroma", monospace; font-size: 26px; letter-spacing: .04em }
+.brand img { width: 34px; height: 34px; object-fit: contain; filter: invert(.92) sepia(.4) saturate(3) hue-rotate(-15deg) brightness(1.05) }
+nav { display: flex; gap: 30px; align-items: center }
+nav a:not(.btn) {
+  text-decoration: none; font-family: "Michroma", monospace; font-size: 20px;
+  color: var(--smoke); transition: color var(--t-fast) var(--ease); position: relative;
+}
+nav a:not(.btn):hover { color: var(--ivory) }
+nav a:not(.btn):hover::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: var(--amber);
+}
+nav .btn { padding: 8px 20px; font-size: 18px }
+
+/* ---- dust canvas behind everything ---- */
+#dust { position: fixed; inset: 0; z-index: 0; pointer-events: none }
+main, footer { position: relative; z-index: 1 }
+
+/* ---- hero: one ivory line on the void ---- */
+.hero {
+  min-height: 100vh; min-height: 100svh; position: relative; display: flex;
+  align-items: center; overflow: hidden;
+}
+.hero>img, .hero::after { display: none }
+.hero .wrap { position: relative; z-index: 2; padding: 90px 0 120px }
+.hero .kicker { display: block; margin-bottom: 26px }
+.hero h1 {
+  font-size: clamp(44px, 6.2vw, 96px); line-height: 1.04; letter-spacing: .01em;
+  max-width: 14ch;
+}
+.hero p { font-size: 16px; max-width: 40em; margin: 30px 0 40px; color: var(--smoke) }
+.hero .actions { display: flex; gap: 22px; flex-wrap: wrap; align-items: center }
+.hero-meta {
+  position: absolute; right: var(--gutter); bottom: clamp(44px, 8vh, 92px); z-index: 2;
+  display: flex; gap: 40px; text-align: right;
+}
+.hero-meta div b { display: block; font-family: "Michroma", monospace; font-size: clamp(28px, 3vw, 44px); line-height: 1 }
+.hero-meta div span { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); display: block; margin-top: 8px }
+
+/* ---- masked line reveals ---- */
+@keyframes crack-blink { 50% { opacity: 0 } }
+.crack-caret { animation: crack-blink 1.1s steps(1) infinite }
+.mask-line { display: block; overflow: hidden }
+.mask-line>span {
+  display: block; transform: translateY(112%);
+  transition: transform var(--t-slow) var(--ease);
+}
+.mask-line.in>span { transform: none }
+
+/* ---- scroll reveals: rise from depth (dark = far) ---- */
+.reveal {
+  opacity: 0; transform: translateY(30px); filter: brightness(.4);
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease), filter var(--t-slow) var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; filter: none }
+
+/* ---- stats: numbers at depth, no band, no rules ---- */
+.band { padding: clamp(80px, 11vw, 160px) 0 }
+.band .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+.band b { display: block; font-family: "Michroma", monospace; font-size: clamp(52px, 7vw, 120px); line-height: .95 }
+.band span { display: block; margin-top: 14px; max-width: 16em; color: var(--ash); font-size: 15px; letter-spacing: .04em }
+
+/* ---- services: entries at depth, no borders ---- */
+.svc {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); gap: clamp(32px, 5vw, 80px);
+  padding: 44px 0;
+}
+.svc h3 { font-size: clamp(30px, 3.4vw, 52px); letter-spacing: .01em }
+.svc p { max-width: 36em; color: var(--smoke) }
+.svc .svc-num { font-family: "Michroma", monospace; color: var(--amber); font-size: 22px; display: block; margin-bottom: 12px }
+.svc:hover h3 { color: var(--bone) }
+
+/* ---- lighting: the amber section — this is where glow belongs ---- */
+.lit { padding: clamp(80px, 11vw, 160px) 0 }
+.lit .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 80px); align-items: center }
+.lit .lead { color: var(--smoke) }
+.lit .kicker { color: var(--amber) }
+.lit .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.lit .pair div { overflow: hidden; aspect-ratio: 3/4 }
+.lit .pair img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 700ms var(--ease), filter 700ms var(--ease);
+  filter: brightness(.75) saturate(.9);
+}
+.lit .pair div:hover img { transform: scale(1.04); filter: brightness(1.05) saturate(1.05) }
+.lit .pair div:last-child { margin-top: 48px }
+.lit .btn { background: var(--amber); color: var(--void) }
+
+/* ---- quote form: inputs are underlines on the void ---- */
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin-top: 48px }
+label { display: grid; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--smoke) }
+label.full { grid-column: 1/-1 }
+input, select, textarea {
+  font: 17px/1.5 "Share Tech Mono", "Courier New", monospace; padding: 12px 2px;
+  border: 0; border-bottom: 2px solid #2a2723; background: transparent;
+  color: var(--ivory); border-radius: 0; width: 100%;
+  transition: border-color var(--t-med) var(--ease);
+}
+input:hover, select:hover, textarea:hover { border-color: var(--smoke) }
+input:focus, select:focus, textarea:focus { border-color: var(--amber); outline: none }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--amber) 50%), linear-gradient(135deg, var(--amber) 50%, transparent 50%); background-position: calc(100% - 14px) 55%, calc(100% - 9px) 55%; background-size: 5px 5px; background-repeat: no-repeat }
+select option { background: var(--void); color: var(--ivory) }
+textarea { min-height: 150px; resize: vertical }
+.note { grid-column: 1/-1; font-size: 14px; color: var(--ash) }
+footer { padding: 64px 0 80px }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 15px; color: var(--ash) }
+footer a { text-underline-offset: 4px; color: var(--smoke) }
+footer a:hover { color: var(--ivory) }
+
+@media (max-width: 1000px) {
+  .band .wrap, .lit .split { grid-template-columns: 1fr }
+  .svc { grid-template-columns: 1fr; gap: 12px }
+  .lit .pair div:last-child { margin-top: 0 }
+  .hero-meta { display: none }
+}
+@media (max-width: 640px) {
+  :root { --wrap: calc(100% - 40px) }
+  nav a:not(.btn) { display: none }
+  form { grid-template-columns: 1fr }
+  .btn { text-align: center }
+  .hero .actions { flex-direction: column; align-items: flex-start }
+}
+/* ---------- RTL (Arabic) ---------- */
+html[dir="rtl"] body { font-family: Cairo, 'Share Tech Mono', sans-serif; }
+html[dir="rtl"] .hero-meta { right: auto; left: var(--gutter); text-align: left; }
+html[dir="rtl"] .btn.wa svg { margin-right: 0; margin-left: .45em; }
+html[dir="rtl"] header nav a.lang { margin-inline-end: 18px; }
+html[dir="rtl"] .index {
+  border-left: 0; padding-left: 0;
+  border-right: 2px solid #2a2723; padding-right: 10px;
+}
+html[dir="rtl"] .index a.lit { border-left: 0; border-right-color: var(--amber); }
+html[dir="rtl"] .tile .t-name, html[dir="rtl"] .tile .t-meta { left: 52px; right: 20px; }
+html[dir="rtl"] .tile .t-go { right: auto; left: 18px; transform: translateX(-6px); }
+html[dir="rtl"] .tile:hover .t-go { transform: translateX(-6px) rotate(-45deg); }
+html[dir="rtl"] .lb-p { left: auto; right: 8px; }
+html[dir="rtl"] .lb-n { right: auto; left: 8px; }
+@media (max-width: 1100px) {
+  html[dir="rtl"] .index { border-right: 0; padding-right: 0; }
+}
+
+html[dir="rtl"] form select {
+  background-position: calc(0% + 14px) 50%;
+}
+html[dir="rtl"] form select option { background-color: var(--void); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .mask-line>span { transform: none }
+  .reveal { opacity: 1; transform: none; filter: none }
+}

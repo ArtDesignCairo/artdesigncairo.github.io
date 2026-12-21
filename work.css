@@ -1,0 +1,93 @@
+/* Work browser: tiles, views, lightbox — Cracktro Night. Tiles are unboxed; depth = hierarchy. */
+.gtitle { font-family: "Michroma", monospace; font-size: 24px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--smoke); margin: 64px 0 20px }
+#work-lead { margin-top: 20px }
+.tiles { display: flex; flex-wrap: wrap; gap: 22px }
+.tile { position: relative; flex: 1 1 260px; height: clamp(240px, 24vw, 320px); overflow: hidden; text-decoration: none; background: #0a0908 }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(.9); transition: transform .7s var(--ease), filter .7s var(--ease) }
+.tile:hover img { transform: scale(1.04); filter: brightness(1.05) }
+.tile::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(5,5,5,.96)) }
+.tile .t-name { position: absolute; left: 20px; right: 52px; bottom: 42px; z-index: 2; font-family: "Michroma", monospace; font-size: 20px; line-height: 1; font-weight: 400; letter-spacing: .02em; color: var(--ivory) }
+.tile .t-meta { position: absolute; left: 20px; right: 52px; bottom: 18px; z-index: 2; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash) }
+.tile .t-go { position: absolute; right: 18px; bottom: 16px; z-index: 2; font-size: 24px; color: var(--ash); transition: color var(--t-fast) var(--ease), transform var(--t-med) var(--ease) }
+.tile:hover .t-go { color: var(--amber); transform: translateX(6px) }
+
+/* full-screen view */
+html.lock { overflow: hidden }
+.view { position: fixed; inset: 0; z-index: 60; background: var(--void); overflow-y: auto; overscroll-behavior: contain; outline: 0 }
+.view[hidden] { display: none }
+.view.fade { animation: vfade .45s var(--ease) }
+@keyframes vfade { from { opacity: 0 } to { opacity: 1 } }
+.v-bar { position: sticky; top: 0; z-index: 3; background: linear-gradient(180deg, rgba(5,5,5,.96) 40%, rgba(5,5,5,0)) }
+.v-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px }
+.v-back { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Michroma", monospace; font-size: 21px; color: var(--smoke); transition: color var(--t-fast) var(--ease) }
+.v-back:hover { color: var(--ivory) }
+.v-close { font-family: "Michroma", monospace; font-size: 19px; background: none; border: 0; color: var(--ash); cursor: pointer; padding: 8px 4px; transition: color var(--t-fast) var(--ease) }
+.v-close:hover { color: var(--amber) }
+.v-body { padding: clamp(40px, 6vw, 88px) 0 clamp(64px, 9vw, 128px); animation: vin .7s var(--ease) both }
+@keyframes vin { from { opacity: 0; transform: translateY(28px); filter: brightness(.5) } to { opacity: 1; transform: none; filter: none } }
+.v-kicker { font-size: 14px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--ash); margin-bottom: 14px }
+.v-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 15px; color: var(--smoke) }
+.v-meta b { color: var(--ivory); font-weight: 700 }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin-top: 48px }
+.pcard { position: relative; aspect-ratio: 4/3; overflow: hidden; text-decoration: none; animation: vin .7s var(--ease) both; animation-delay: calc(var(--i, 0)*50ms + 100ms) }
+.pcard img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: transform .7s var(--ease), filter .7s var(--ease) }
+.pcard:hover img { transform: scale(1.04); filter: brightness(1.05) }
+.pcard::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(5,5,5,.96)) }
+.pcard b { position: absolute; left: 18px; right: 18px; bottom: 36px; z-index: 2; font-family: "Michroma", monospace; font-weight: 400; font-size: 19px; line-height: 1.05 }
+.pcard small { position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 2; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ash) }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 24px }
+.photos button { display: block; position: relative; margin: 0; padding: 0; border: 0; background: #0a0908; overflow: hidden; cursor: zoom-in; aspect-ratio: 4/3; animation: vin .7s var(--ease) both; animation-delay: calc(var(--i, 0)*40ms + 80ms) }
+.photos img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); transition: filter .5s var(--ease) }
+.photos button:hover img { filter: brightness(1.08) }
+.v-cta { margin-top: 56px; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap }
+.v-cta p { font-family: "Michroma", monospace; font-size: clamp(18px, 2vw, 26px); max-width: 24em }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 80; background: rgba(5,5,5,.97); display: flex; align-items: center; justify-content: center }
+.lb[hidden] { display: none }
+.lb img { max-width: 90vw; max-height: 86vh; object-fit: contain; animation: vfade .35s var(--ease) }
+.lb button { position: absolute; background: none; border: 0; color: var(--bone); font-family: monospace; cursor: pointer; line-height: 1; padding: 12px 18px; transition: color var(--t-fast), transform .15s var(--ease), opacity .2s; opacity: .85 }
+.lb button:hover { color: var(--amber); opacity: 1 }
+.lb button:active { transform: scale(.94) }
+.lb-x { top: 12px; right: 14px; font-size: 44px }
+.lb-p, .lb-n { top: 50%; margin-top: -30px; font-size: 64px }
+.lb-p { left: 8px } .lb-n { right: 8px }
+.lb-c { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: var(--smoke); font-size: 14px; letter-spacing: .12em }
+
+@media (max-width: 640px) {
+  .tile { flex-basis: 100%; height: 230px }
+  .v-bar .wrap { height: 64px }
+  .lb-p, .lb-n { font-size: 48px; top: auto; bottom: 6px; margin-top: 0 }
+  .lb img { max-height: 78vh }
+}
+@media (prefers-reduced-motion: reduce) { .v-body, .pcard, .photos button, .view.fade, .lb img { animation: none !important } }
+
+/* category wall: sticky project index rail (contacts-list behaviour) */
+.v-wrap { position: relative; padding: 0 var(--gutter); }
+.v-inner { display: flex; gap: clamp(24px, 4vw, 56px); align-items: flex-start; width: 100%; }
+.index {
+  position: sticky; top: 96px; flex: 0 0 230px;
+  display: grid; gap: 6px; max-height: calc(100vh - 120px); overflow-y: auto;
+  padding-right: 8px;
+}
+.index h4 {
+  font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--ash);
+  font-weight: 700; margin: 4px 0 8px;
+}
+.index a {
+  font-family: "Share Tech Mono", monospace; font-size: 14px; line-height: 1.5;
+  color: #57513f; text-decoration: none; letter-spacing: .04em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; transition: color .25s var(--ease);
+  border-left: 2px solid #2a2723; padding-left: 10px;
+}
+.index a:hover { color: var(--smoke) }
+.index a.lit { color: var(--amber); border-left-color: var(--amber) }
+.wall { flex: 1; min-width: 0; padding-top: 8px }
+.wgroup { margin-bottom: clamp(56px, 8vw, 110px) }
+.wg-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; font-family: "Michroma", monospace; font-size: clamp(19px, 2vw, 26px); font-weight: 400; color: var(--ivory); margin-bottom: 8px }
+.wg-title small { font-family: "Share Tech Mono", monospace; font-size: 13px; color: var(--ash); letter-spacing: .1em; text-transform: uppercase }
+@media (max-width: 1100px) {
+  .v-inner { flex-direction: column-reverse }
+  .index { position: static; flex: none; max-height: none; width: 100%; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .index a { border-left: 0; padding-left: 0 }
+}
