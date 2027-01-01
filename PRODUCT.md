@@ -16,11 +16,11 @@ Architects and developers who need scale models, from both inside and outside Eg
 
 ## Product Purpose
 
-To digitalize a 30-year maquette-making workshop and bring clients online. The site shows the workshop's real work and lets a visitor request a quote or book a visit. Success is a visitor sending a quote request or booking a visit.
+To digitalize a maquette-making workshop established in 1984 and bring clients online. The site shows the workshop's real work and lets a visitor request a quote or book a visit. Success is a visitor sending a quote request or booking a visit.
 
 ## Positioning
 
-Architects building scale models for architects. The workshop has produced real models of real projects for 30 years. A new studio cannot truthfully claim that.
+Architects building scale models for architects. The workshop has produced real models of real projects since 1984. A new studio cannot truthfully claim that.
 
 ## Operating Context
 

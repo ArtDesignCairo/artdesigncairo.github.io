@@ -3,7 +3,7 @@
 Project folder: `E:\ART-Design Brand\Website` (NOT a git-hosted repo yet; local git repo being prepared).
 
 ## What the site is
-Static site for "ART Design" — the user's uncle's 30-year Cairo architectural scale-model workshop. No build step. Owner contact: WhatsApp +201223126605, email markmagdy00.mm@gmail.com (placeholder until real one).
+Static site for "ART Design" — the user's uncle's Cairo architectural scale-model workshop, established in 1984. No build step. Owner contact: WhatsApp +201223126605, email markmagdy00.mm@gmail.com (placeholder until real one).
 
 Files: `index.html` (EN), `ar/index.html` (AR, RTL, NEW), `master.css`, `work.css`, `work.js`, `work-data.js`, `motion.js`, `img/` (~230 MB, 1669 jpgs — thumbs in `img/work/<slug>/t/`, full-size next to it).
 
