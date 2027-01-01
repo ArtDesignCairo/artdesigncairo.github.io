@@ -4,6 +4,7 @@
   const D = window.WORK;
   if (!D) return;
   const $ = (s, r = document) => r.querySelector(s);
+  const page = document.querySelectorAll('header, main, footer');
   const view = $('#view'), lb = $('#lb'), lbImg = $('img', lb), lbCount = $('.lb-c', lb);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const AR = () => document.documentElement.lang === 'ar';
@@ -23,9 +24,12 @@
   const num = n => String(n).padStart(2, '0');
   const src = (p, n, thumb) => `${AR() ? '../' : ''}img/work/${p.slug}/${thumb ? 't/' : ''}${num(n)}.jpg`;
   const scaleText = p => p.scales.length ? p.scales.map(n => '1:' + n).join(', ') : '';
-  const eraName = id => D.eras.find(e => e.id === id).name;
-  const typeName = id => D.types.find(t => t.id === id).name;
-  const plural = (n, word) => `${n} ${word === 'project' ? L.project : L.photo}${n === 1 ? (word === 'project' ? 's' : '') : 's'}`;
+  const eraName = id => (pick || D).eras.find(e => e.id === id).name;
+  const typeName = id => (pick || D).types.find(t => t.id === id).name;
+  function projectCount(n) {
+    if (AR()) return `${n} ${n >= 3 && n <= 10 ? L.projects : L.project}`;
+    return `${n} ${n === 1 ? L.project : L.projects.toLowerCase()}`;
+  }
 
   // cover for a category tile: a photo from its richest project
   const used = new Set();
@@ -41,7 +45,7 @@
     $('#tiles-' + g).innerHTML = G[g].list.map(c => {
       const ps = inCat(g, c.id);
       if (!ps.length) return '';
-      const sub = (c.range ? c.range + ' · ' : '') + plural(ps.length, 'project');
+      const sub = (c.range ? c.range + ' · ' : '') + projectCount(ps.length);
       return `<a class="tile" href="#work/${g}/${c.id}"><img src="${cover(ps)}" alt="" loading="lazy"><span class="t-name">${esc(c.name)}</span><span class="t-meta">${sub}</span><span class="t-go" aria-hidden="true">→</span></a>`;
     }).join('');
   }
@@ -64,10 +68,10 @@
       <p class="v-kicker">${G[g].label}</p>
       <h2 id="v-h">${esc(c.name)}</h2>
       <p class="lead">${esc(c.blurb)}</p>
-      <div class="v-meta"><span><b>${plural(ps.length, 'project')}</b></span>${c.range ? `<span>${L.byScale} <b>${esc(c.range)}</b></span>` : ''}</div>
+      <div class="v-meta"><span><b>${projectCount(ps.length)}</b></span>${c.range ? `<span>${L.byScale} <b>${esc(c.range)}</b></span>` : ''}</div>
       </div>
       <div class="v-inner">
-      <nav class="index" aria-label="Projects in this category"><h4>${L.projects}</h4>${
+      <nav class="index" aria-label="${L.projects}"><h4>${L.projects}</h4>${
         ps.map(p => `<a href="#p-${p.slug}" data-idx="${p.slug}">${esc(p.title)}</a>`).join('')
       }</nav>
       <div class="wall">
@@ -85,13 +89,14 @@
     return crumbBar(`#work/${g}/${c.id}`, c.name) + `<div class="wrap v-body">
       <p class="v-kicker">${esc(typeName(p.type))}</p>
       <h2 id="v-h">${esc(p.title)}</h2>
-      <div class="v-meta">${p.scales.length ? `<span>${L.byScale} <b>${esc(scaleText(p))}</b></span>` : ''}<span>${esc(eraName(p.era))}</span><span><b>${plural(p.ph.length, 'photo')}</b></span></div>
+      <div class="v-meta">${p.scales.length ? `<span>${L.byScale} <b>${esc(scaleText(p))}</b></span>` : ''}<span>${esc(eraName(p.era))}</span><span><b>${p.ph.length} ${L.photo}${AR() || p.ph.length === 1 ? '' : 's'}</b></span></div>
       <div class="photos">${p.ph.map((n, i) => `<button type="button" style="--i:${Math.min(i, 14)}" data-i="${i}" aria-label="${L.open} ${i + 1} / ${p.ph.length}"><img src="${src(p, n, true)}" alt="${esc(p.title)} · ${i + 1}" loading="lazy"></button>`).join('')}</div>
       <div class="v-cta"><p>${L.cta}</p><a class="btn" href="#quote" data-close>${L.quote}</a> <a class="btn wa" data-close href="https://wa.me/201223126605?text=${L.waText}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.2L2 22l3.9-1.57A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.8.82-3-.2-.31a8.06 8.06 0 0 1-1.26-4.31 8.14 8.14 0 1 1 8.13 8.13Zm4.47-6.07c-.25-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.28.18-.53.06a6.63 6.63 0 0 1-1.95-1.2 7.3 7.3 0 0 1-1.35-1.67c-.14-.24-.02-.37.1-.5.11-.11.25-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.42.06-.64.3-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.02.4 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"/></svg>WhatsApp</a></div>
     </div>`;
   }
 
   function openAnim() {
+    page.forEach(el => el.inert = true);
     view.hidden = false;
     view.classList.remove('fade');
     document.documentElement.classList.add('lock');
@@ -104,7 +109,7 @@
     view.style.transition = 'none';
     view.style.clipPath = `inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px)`;
     void view.offsetWidth;
-    view.style.transition = 'clip-path .7s cubic-bezier(.2,.7,.2,1)';
+    view.style.transition = 'clip-path .3s cubic-bezier(.2,.7,.2,1)';
     view.style.clipPath = 'inset(0px 0px 0px 0px)';
   }
 
@@ -113,19 +118,20 @@
     closeLb();
     const tile = cur && $(`.tile[href="#work/${cur.g}/${cur.c}"]`);
     const done = () => {
+      page.forEach(el => el.inert = false);
       view.hidden = true; view.innerHTML = ''; view.style.clipPath = ''; view.style.transition = '';
       document.documentElement.classList.remove('lock');
       cur = null;
-      if (restore && tile) tile.focus({ preventScroll: true });
+      if (restore && tile) tile.focus();
     };
-    if (reduce || !tile) return done();
+    if (!restore || reduce || !tile) return done();
     const r = tile.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    view.style.transition = 'clip-path .55s cubic-bezier(.5,0,.2,1)';
+    view.style.transition = 'clip-path .27s cubic-bezier(.5,0,.2,1)';
     view.style.clipPath = `inset(${Math.max(r.top, 0)}px ${W - r.right}px ${Math.max(H - r.bottom, 0)}px ${r.left}px)`;
     let fin = false;
     const once = () => { if (!fin) { fin = true; done(); } };
     view.addEventListener('transitionend', once, { once: true });
-    setTimeout(once, 700);
+    setTimeout(once, 360);
   }
 
   // contacts-list scroll-spy: light the index entry nearest the viewport top
@@ -191,17 +197,29 @@
   function showLb(i) {
     li = (i + photos.length) % photos.length;
     lbImg.src = photos[li].url;
-    lbImg.alt = `${photos[li].alt}, photo ${li + 1}`;
+    lbImg.alt = `${photos[li].alt}, ${L.photo} ${li + 1}`;
     lbCount.textContent = `${li + 1} / ${photos.length}`;
     new Image().src = photos[(li + 1) % photos.length].url; // warm the next one
   }
-  function openLb(i, from) { lastFocus = from; lb.hidden = false; showLb(i); $('.lb-x', lb).focus(); }
-  function closeLb() { if (lb.hidden) return; lb.hidden = true; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+  function openLb(i, from) {
+    lastFocus = from;
+    view.inert = true;
+    lb.hidden = false;
+    showLb(i);
+    $('.lb-x', lb).focus();
+  }
+  function closeLb() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    view.inert = false;
+    lbImg.removeAttribute('src');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
 
   view.addEventListener('click', e => {
     if (e.target.closest('.v-close') || e.target.closest('[data-close]')) {
       const q = e.target.closest('[data-close]');
-      if (q) { closeView(false); return; } // the link then scrolls to the quote form
+      if (q) { closeView(false); return; }
       history.pushState(null, '', '#work'); closeView();
       return;
     }
